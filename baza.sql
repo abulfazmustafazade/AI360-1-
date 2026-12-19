@@ -98,6 +98,12 @@ language sql stable set search_path = public, pg_temp as $$
   where status in ('gozleyir', 'tesdiq') and gelis < p_gedis and gedis > p_gelis
 $$;
 
+create or replace function public.ng_tutulan(p_bugun date) returns jsonb
+language sql stable set search_path = public, pg_temp as $$
+  select coalesce(jsonb_agg(jsonb_build_object('otaq', otaq, 'gelis', gelis, 'gedis', gedis) order by gelis), '[]') from bron
+  where status in ('gozleyir', 'tesdiq') and gedis > p_bugun
+$$;
+
 create or replace function public.ng_bron_yaz(p_qonaq bigint, p_otaq text, p_gelis date, p_gedis date,
   p_boyuk int, p_usaq int, p_balalar text, p_mebleg int, p_bugun date) returns jsonb
 language plpgsql set search_path = public, pg_temp as $$

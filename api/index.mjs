@@ -74,6 +74,8 @@ const API = {
     const [p_gelis, p_gedis] = tarixler(c.sorgu.get("gelis"), +c.sorgu.get("gece"));
     return {dolu: await rpc("dolu", {p_gelis, p_gedis})};
   },
+  // Təqvim üçün: hansı otaq hansı günlərdə tutulub (qonaq haqqında məlumat yoxdur)
+  "GET tutulan": async () => { const b = buGun(); return {bugun: b, tutulan: await rpc("tutulan", {p_bugun: b})}; },
   "POST qeydiyyat": async (c, b) => {
     const ad = metn(b.ad, 60), tel = telefon(b.telefon), p = b.parol;
     if (ad.length < 2) throw new Xeta(400, "Adınızı yazın.");

@@ -4,117 +4,189 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nənəgil qonaq evi</title>
-<meta name="claude:search" content="Şəkidə uşaqlı ailələr üçün Nənəgil qonaq evinin saytı: günün gedişi, otaqlar, evin qaydaları, Şəkidə uşaqla gəzmək və qeydiyyatla onlayn bron. Kərpic və süd rəngində, küncdə buğlanan hərəkətli WhatsApp ikonu ilə. Guest house website, landing page.">
-<meta name="description" content="Şəkidə uşaqlı ailələr üçün sakit və evdəki kimi istirahət.">
+<meta name="claude:search" content="Şəkidə uşaqlı ailələr üçün Nənəgil qonaq evinin saytı: təqvimdən tarix seçmək, boş otaqlara yekun qiymətlə baxmaq və onlayn bron. Kərpic və süd rəngində, ipdən asılmış corablar, pişik və hərəkətli WhatsApp ikonu ilə. Guest house booking website.">
+<meta name="description" content="Şəkidə uşaqlı ailələr üçün sakit və evdəki kimi istirahət. Tarix seçin, boş otaqları görün, bron edin.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
 <style>
 :root{color-scheme:light;--k:#B5533C;--s:#FBF1E0;--t:#3A1F18;--w:#25D366}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--s);color:var(--t);font:400 17px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
 .b{padding:clamp(40px,6vw,84px) max(5vw,16px,calc(50vw - 600px))}
 h1,h2,h3,p,ul{margin:0}
 h1,h2,h3{font-weight:900;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(40px,6.2vw,76px);letter-spacing:-.015em}
-h2{font-size:clamp(30px,4vw,46px);margin-bottom:.7em}
+h1{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:.6em}
 h3{font-size:23px;margin-bottom:8px}
-a{color:inherit}
+a{color:inherit}button{font-family:inherit;color:inherit;cursor:pointer}
+svg{display:block}
 :focus-visible{outline:3px solid var(--t);outline-offset:3px;border-radius:8px}
 .k{background:var(--k);color:var(--s)}.t{background:var(--t);color:var(--s)}
 .k :focus-visible,.t :focus-visible{outline-color:var(--s)}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-block:14px!important;font-weight:700;font-size:19px}
-nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}
-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:8px 26px;border:0;border-radius:99px;background:var(--t);color:var(--s);font-weight:900;font-size:18px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:scale(1.04) rotate(-1deg)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.wp{padding-left:10px;background:var(--s);color:var(--t)}.ag .btn.wp{background:var(--t);color:var(--s)}
+.btn i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--w)}.btn i svg{width:24px}
+.sade{min-height:44px;padding:4px 0;border:0;background:none;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+
+nav.b{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-block:14px;font-weight:700;font-size:19px}
+nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
 nav .logo{font-weight:900;font-size:32px;margin-right:auto}
-.b.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-top:20px}
-.hero p{font-size:21px;font-weight:700;margin:20px 0 28px;max-width:25em}
-svg{display:block}.hero>svg{width:100%}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 24px 8px 10px;border-radius:99px;background:var(--s);color:var(--t);font-weight:900;font-size:19px;text-decoration:none}
-.btn:hover{background:#fff}
-.btn i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--w)}
-.btn svg{width:25px}
+nav button{min-height:44px;padding:4px 20px;border:2px solid var(--s);border-radius:99px;background:none;font-weight:700;font-size:18px}nav button:hover{background:var(--s);color:var(--t)}
+
+/* Baş səhnə */
+.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 32px;align-items:center;padding-block:8px 120px!important}
+.bas p{font-size:21px;font-weight:700;margin-top:18px;max-width:24em}
+#sehne{width:100%;overflow:visible}
+.cor{transform-origin:29px -14px;animation:yelle 3.4s ease-in-out infinite alternate}
+.cor:hover{animation-duration:.5s}
+.yeni{transform-box:fill-box;transform-origin:50% 0;animation:asil .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes yelle{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes asil{from{transform:translateY(-60px) scale(.2)}}
+#stekan,#pisik{cursor:pointer}
+#cay{clip-path:inset(0 0 0 0);transition:clip-path .9s ease-in-out}#stekan.icildi #cay{clip-path:inset(96% 0 0 0)}
+.buxar{animation:buxar 3s ease-in-out infinite alternate}@keyframes buxar{to{transform:translateY(-7px);opacity:.55}}
+.quy{transform-origin:146px 196px;animation:quy 2.2s ease-in-out infinite alternate}@keyframes quy{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.goz{transform-box:fill-box;transform-origin:50% 50%;animation:qirp 5s infinite}@keyframes qirp{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+#pisik .ic{transform-box:fill-box;transform-origin:50% 100%}#pisik.hop .ic{animation:hop .6s}@keyframes hop{30%{transform:translateY(-34px) scale(.96,1.05)}60%{transform:scale(1.06,.94)}}
+#miyau{opacity:0;transition:opacity .2s}#pisik.hop #miyau{opacity:1}
+
+/* Axtarış paneli */
+#axtar{position:relative;z-index:4;margin:-92px max(5vw,16px,calc(50vw - 600px)) 0}
+.panel{display:grid;grid-template-columns:1.5fr 1fr auto;gap:10px;padding:14px;background:#fff;border-radius:30px;box-shadow:0 14px 40px #3A1F1833}
+.sahe{min-height:68px;padding:8px 22px;border:2px solid #3A1F1833;border-radius:20px;background:#fff;text-align:left;font-size:20px;font-weight:900;line-height:1.25}
+.sahe small{display:block;font-size:15px;font-weight:700}.sahe:hover,.sahe[aria-expanded=true]{border-color:var(--k)}
+.panel .btn{border-radius:20px;min-height:68px;font-size:20px;padding-inline:34px;background:var(--k)}
+.ac{position:absolute;top:calc(100% + 10px);z-index:7;padding:22px;background:#fff;border-radius:26px;box-shadow:0 18px 50px #3A1F1855}
+#tq{left:0;width:min(720px,100%)}#qn{right:0;width:min(400px,100%)}
+.tbas{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-weight:700}
+.ox{width:46px;height:46px;flex:none;border:2px solid #3A1F1833;border-radius:50%;background:#fff;font-size:24px;font-weight:900;line-height:1}.ox:hover:not(:disabled){background:var(--s)}.ox:disabled{opacity:.3;cursor:default}
+.aylar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.ay b{display:block;text-align:center;font-size:19px;font-weight:900;margin-bottom:8px}
+.tor{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px;text-align:center}
+.tor span{font-size:14px;font-weight:700;padding-block:4px}
+.tor button{height:44px;padding:0;border:0;background:none;font-size:17px;font-weight:700;border-radius:14px}
+.tor button:hover:not(:disabled){background:var(--s)}
+.tor button:disabled{color:#3A1F1866;cursor:default}.tor .dl{text-decoration:line-through}
+.tor .ara{background:#F3D9C9!important;border-radius:0}.tor .uc{background:var(--k)!important;color:#fff}
+.say{display:flex;align-items:center;gap:14px;padding:8px 0;font-size:19px;font-weight:900}.say span{margin-right:auto}.say output{width:26px;text-align:center;font-size:22px}
+
+/* Otaqlar */
+.netbas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:24px}.netbas h2{margin:0}.netbas p{font-weight:700;font-size:19px}
+#or{display:grid;gap:22px}
+.oda{position:relative;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) auto;gap:20px 28px;align-items:center;padding:18px;background:#fff;border-radius:32px;transition:transform .25s}
+.oda:hover{transform:translateY(-4px)}
+.oda>svg{width:100%;background:var(--k);border-radius:20px}
+.oda h3{font-size:28px;margin:0 0 6px}.oda .tut{display:flex;align-items:end;gap:5px;margin:10px 0 0;font-weight:700}.tut svg{flex:none}.tut span{margin-left:8px}
+.nisan{display:inline-block;margin-bottom:10px;padding:3px 14px;border-radius:99px;background:var(--k);color:#fff;font-weight:700;font-size:16px;transform:rotate(-2deg)}
+.qy{text-align:right;padding-right:10px}.qy b{display:block;font-size:38px;font-weight:900;line-height:1;color:var(--k);white-space:nowrap}.qy p{margin:6px 0 14px}
+.bosdeyil>svg{opacity:.45}.bosdeyil .qy{max-width:250px}.bosdeyil .qy p{font-weight:700}
+.oyun{transform-box:fill-box;transform-origin:50% 100%}.oda:hover .oyun{animation:tullan .7s}.oda:hover .oyun.boyuk{transform-origin:70% 70%;animation:tok 1.3s}.oda:hover .oyun.nene{animation:dalgalan .9s}
+@keyframes tullan{25%{transform:translateY(-22px)}50%{transform:scale(1.04,.92)}75%{transform:translateY(-9px)}}
+@keyframes tok{30%,65%{transform:rotate(-20deg)}}
+@keyframes dalgalan{25%{transform:skewX(8deg)}50%{transform:skewX(-7deg)}75%{transform:skewX(4deg)}}
+.qeyd{margin-top:20px;font-size:15px}
+.yorgan{height:34px;background:repeating-linear-gradient(90deg,#0000 0 34px,var(--s) 34px 37px),conic-gradient(from 45deg at 50% 50%,var(--s) 25%,#0000 0 50%,var(--s) 0 75%,#0000 0) 0 0/37px 34px,var(--k)}
+
+.duy{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+#siyahi article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;padding:20px 0;border-top:2px solid #FBF1E077;font-size:19px;font-weight:700}
 .gun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;padding:0}
 .gun b{display:block;font-weight:900;font-size:clamp(38px,4.6vw,56px);line-height:1;color:var(--k);padding-bottom:16px;margin-bottom:16px;border-bottom:4px solid var(--k)}
-.otaq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.otaq article{display:flex;flex-direction:column;align-items:flex-start}
-.otaq article>svg{width:100%;background:var(--k);border-radius:28px;margin-bottom:18px}
-.otaq p{margin-bottom:10px}
-.otaq .q{font-weight:900;font-size:22px;margin-top:auto}
-.otaq a{font-weight:700;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
-.qeyd{margin-top:20px;font-size:15px}
-.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 64px}
-.iki ul{list-style:none;padding:0}
-.iki li{padding:16px 0;border-top:1px solid #FBF1E055;font-size:19px}
-.iki li b{display:block;font-size:22px}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 64px}.iki ul{list-style:none;padding:0}
+.iki li{padding:16px 0;border-top:1px solid #FBF1E055;font-size:19px}.iki li b{display:block;font-size:22px}
 .gez{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px}
-[hidden]{display:none!important}
-.xana{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{font-weight:700;font-size:19px}.tam{grid-column:1/-1}
-input,select{display:block;width:100%;min-height:52px;margin-top:6px;padding:8px 14px;border:0;border-radius:14px;background:var(--s);color:var(--t);font:700 17px Nunito,sans-serif}
-.yaz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;align-items:start}
-.lead{font-size:19px;font-weight:700;margin-bottom:24px}
-.sms{background:var(--s);color:var(--t);border-radius:28px;padding:26px}
-.sms label{display:block;margin-bottom:12px}.sms input{background:#fff;border:2px solid #3A1F1866}
-.xul{display:flex;justify-content:space-between;gap:16px;align-items:start;font-size:19px;font-weight:700;margin-bottom:18px}.xul b{flex:none;font-size:30px;font-weight:900;line-height:1;color:var(--k);white-space:nowrap}
-.rej{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:8px}.sms .rej label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}.sms .rej input{width:22px;min-height:22px;margin:0;accent-color:var(--k)}
-#hal,#netice{font-weight:700}#hal:not(:empty){margin-bottom:12px}#netice:not(:empty){margin-top:14px}
-#salam{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:21px}
-.sade{min-height:44px;padding:4px 0;border:0;background:none;color:inherit;font:700 17px Nunito,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.sms #et{border:0;font-family:inherit;padding:8px 26px;cursor:pointer}.sms #et:disabled{opacity:.55;cursor:default}
-.duy{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-#bronlarim{margin-top:56px}#siyahi article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;padding:20px 0;border-top:2px solid #FBF1E077;font-size:19px;font-weight:700}
-.sms .btn{background:var(--t);color:var(--s)}.sms .btn:hover{background:#532e25}
-footer{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;padding-bottom:150px!important}
-footer b{font-size:32px;font-weight:900}
+footer{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;padding-bottom:150px!important}footer b{font-size:32px;font-weight:900}
+
+/* Bron pəncərəsi */
+dialog{scrollbar-width:thin;scrollbar-color:#3A1F1866 #0000;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:28px;border:0;border-radius:32px;background:var(--s);color:var(--t);overflow:auto;overflow-x:hidden}
+dialog[open]{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:translateY(40px) scale(.92);opacity:0}}
+dialog::backdrop{background:#3A1F18B3}
+dialog h2{font-size:32px;margin:0 56px 18px 0}#bagla{position:absolute;right:18px;top:18px}
+.xul{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:18px 20px;margin-bottom:18px;background:#fff;border-radius:20px;font-weight:700}
+.xul small{display:block;font-size:15px}.xul b{font-size:19px;font-weight:900}.xul .cem{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;border-top:2px dashed #3A1F1844}.xul .cem b{font-size:32px;color:var(--k);white-space:nowrap}
+dialog label{display:block;font-weight:700;margin-bottom:12px}
+dialog input{display:block;width:100%;min-height:50px;margin-top:5px;padding:8px 14px;border:2px solid #3A1F1866;border-radius:14px;background:#fff;color:var(--t);font:700 17px Nunito,sans-serif}
+.rej{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:6px}.rej label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}.rej input{width:22px;min-height:22px;margin:0;accent-color:var(--k)}
+#et{width:100%}#netice{font-weight:700}#netice:not(:empty){margin-bottom:12px;color:#9B2C18}.xirda{margin-top:12px;font-size:15px}
+#oldu{text-align:center;padding-block:16px}#oldu h2{margin:0 0 12px}#oldu p{font-size:19px;margin-bottom:20px}#oldu .duy{justify-content:center}
+#oldu>*{position:relative;z-index:1}#oldu>#yagis{position:absolute;z-index:0;opacity:.45;inset:0;overflow:hidden;pointer-events:none}#yagis svg{position:absolute;top:-70px;animation:yag 2.6s ease-in forwards}@keyframes yag{to{transform:translateY(900px) rotate(var(--r))}}
 
 /* Hərəkətli WhatsApp ikonu */
 #wa{position:fixed;z-index:5;right:max(22px,env(safe-area-inset-right));bottom:30px;width:78px;height:78px;border-radius:50%;animation:gel .9s cubic-bezier(.3,1.6,.5,1) .5s backwards}
-#wa::before,#wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--w);animation:dalga 3.6s ease-out infinite}
-#wa::after{animation-delay:1.8s}
-#wa .d{position:absolute;inset:0;z-index:1;border-radius:50%;background:var(--w);display:grid;place-items:center;box-shadow:0 6px 18px #3A1F1855;animation:nefes 3.6s ease-in-out infinite;transition:scale .25s}
-#wa:hover .d{scale:1.1}
-#wa .d svg{width:46px}
-.des{transform-origin:12px 12px;animation:zeng 4.5s ease-in-out infinite}
-.btn .des{animation-delay:2.2s}
+#wa::before,#wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--w);animation:dalga 3.6s ease-out infinite}#wa::after{animation-delay:1.8s}
+#wa .d{position:absolute;inset:0;z-index:1;border-radius:50%;background:var(--w);display:grid;place-items:center;box-shadow:0 6px 18px #3A1F1855;animation:nefes 3.6s ease-in-out infinite;transition:scale .25s}#wa:hover .d{scale:1.1}#wa .d svg{width:46px}
+.des{transform-origin:12px 12px;animation:zeng 4.5s ease-in-out infinite}.btn .des{animation-delay:2.2s}
 #wa .bug{position:absolute;z-index:1;left:19px;bottom:82px;width:40px;overflow:visible}
-.bug path{stroke-dasharray:30 70;animation:bug 2.8s linear infinite}
-.bug path+path{animation-delay:-1.4s}
+.bug path{stroke-dasharray:30 70;animation:bug 2.8s linear infinite}.bug path+path{animation-delay:-1.4s}
 #wa .nel{position:absolute;z-index:2;left:-9px;bottom:-14px;width:96px}
 @keyframes gel{from{transform:translateY(140px) scale(.4)}}
 @keyframes dalga{0%{transform:scale(1);opacity:.5}80%,100%{transform:scale(1.75);opacity:0}}
 @keyframes nefes{50%{transform:translateY(-4px)}}
 @keyframes zeng{0%,24%,100%{transform:rotate(0)}4%,12%,20%{transform:rotate(-16deg)}8%,16%{transform:rotate(16deg)}}
 @keyframes bug{0%{stroke-dashoffset:30;opacity:0}25%,65%{opacity:1}100%{stroke-dashoffset:-46;opacity:0}}
-#sohbet{position:fixed;z-index:6;right:22px;bottom:154px;display:flex;align-items:center;max-width:min(310px,calc(100vw - 44px));background:#fff;color:var(--t);border-radius:22px 22px 6px 22px;box-shadow:0 8px 28px #3A1F1844;visibility:hidden;opacity:0;transform:translateY(14px) scale(.9);transform-origin:100% 100%;transition:.3s}
-#sohbet.on{visibility:visible;opacity:1;transform:none}
-#sohbet a{padding:14px 0 14px 18px;font-weight:700;text-decoration:none;line-height:1.35}
-#sohbet button{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font:700 24px/1 Nunito,sans-serif;cursor:pointer}
-.nq{display:flex;gap:6px;padding:6px 2px}
-.nq i{width:9px;height:9px;border-radius:50%;background:var(--k);animation:nq 1s infinite}
-.nq i:nth-child(2){animation-delay:.15s}.nq i:nth-child(3){animation-delay:.3s}
+#sohbet{position:fixed;z-index:6;right:22px;bottom:154px;display:flex;align-items:center;max-width:min(310px,calc(100vw - 44px));background:#fff;border-radius:22px 22px 6px 22px;box-shadow:0 8px 28px #3A1F1844;visibility:hidden;opacity:0;transform:translateY(14px) scale(.9);transform-origin:100% 100%;transition:.3s}
+#sohbet.on{visibility:visible;opacity:1;transform:none}#sohbet a{padding:14px 0 14px 18px;font-weight:700;text-decoration:none;line-height:1.35}
+#sohbet button{flex:none;width:44px;height:44px;border:0;background:none;font-weight:700;font-size:24px;line-height:1}
+.nq{display:flex;gap:6px;padding:6px 2px}.nq i{width:9px;height:9px;border-radius:50%;background:var(--k);animation:nq 1s infinite}.nq i:nth-child(2){animation-delay:.15s}.nq i:nth-child(3){animation-delay:.3s}
 @keyframes nq{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
-@media(max-width:820px){.gun,.gez{grid-template-columns:repeat(2,minmax(0,1fr))}.iki,.yaz,#siyahi article{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:680px){.otaq,.gez{grid-template-columns:minmax(0,1fr)}nav .logo{width:100%}nav{gap:0 16px;font-size:17px}.b.hero{grid-template-columns:minmax(0,1fr)}.otaq{gap:44px}#wa{width:68px;height:68px}#wa .d svg{width:40px}#wa .bug{left:14px;bottom:72px}#wa .nel{left:-10px;width:88px}#sohbet{bottom:140px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.bug path{stroke-dasharray:none}}
+
+@media(max-width:860px){.gun{grid-template-columns:repeat(2,minmax(0,1fr))}.iki{grid-template-columns:minmax(0,1fr)}.oda{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.qy{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;text-align:left;padding:0 6px}.qy p{margin:0 auto 0 0}.bosdeyil .qy{max-width:none}}
+@media(max-width:680px){
+nav.b{gap:0 18px;font-size:17px}nav .logo{font-size:28px}nav a.gizli{display:none}
+.bas{grid-template-columns:minmax(0,1fr)}.bas p{font-size:19px;margin-top:12px}#sehne{max-width:400px;margin-inline:auto}
+.panel{grid-template-columns:minmax(0,1fr)}.sahe,.panel .btn{min-height:60px}.ac{padding:16px}#tq{top:84px}#qn{top:154px}
+.aylar{grid-template-columns:minmax(0,1fr)}.aylar .ay+.ay{display:none}
+.gez,#siyahi article{grid-template-columns:minmax(0,1fr)}
+.oda{grid-template-columns:minmax(0,1fr)}.oda h3{font-size:26px}
+dialog{padding:22px 18px}
+#wa{width:68px;height:68px}#wa .d svg{width:40px}#wa .bug{left:14px;bottom:72px}#wa .nel{left:-10px;width:88px}#sohbet{bottom:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.bug path{stroke-dasharray:none}#yagis{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="cg" d="M0 0h58v78l45 34c20 16 8 48-18 46-14-1-24-8-34-16l-40-32C3 103 0 96 0 84z"/>
+<g id="c0" fill="none" stroke="#B5533C" stroke-width="7" stroke-linecap="round"><use href="#cg" fill="#FBF1E0" stroke="none"/><path d="M6 27h46M6 49h46M69 150l34-34M6 108c16 0 36-8 46-26"/></g>
+<g id="c1" fill="none" stroke="#B5533C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><use href="#cg" fill="#FBF1E0" stroke="none"/><path d="M6 34l12-12 11 12 11-12 12 12M6 58l12-12 11 12 11-12 12 12M69 150l34-34"/></g>
+<g id="c2" fill="#B5533C"><use href="#cg" fill="#FBF1E0"/><path d="M0 0h58v15H0z" fill="#3A1F18"/><circle cx="18" cy="34" r="6"/><circle cx="40" cy="46" r="6"/><circle cx="18" cy="60" r="6"/><circle cx="38" cy="78" r="6"/><circle cx="30" cy="104" r="6"/><circle cx="58" cy="112" r="6"/><circle cx="86" cy="136" r="6"/></g>
+</defs></svg>
+
 <header class="k">
-<nav class="b" aria-label="Əsas menyu"><a class="logo" href="#ev">Nənəgil</a><a href="#otaqlar">Otaqlar</a><a href="#qaydalar">Qaydalar</a><a href="#seki">Şəkidə</a><a href="#bron">Bron et</a></nav>
-<div class="b hero" id="ev" data-h="Salam! Çay dəmlənib. Nə vaxt gəlirsiniz?">
-<div><h1>Ayaqqabını çıxar, çay hazırdır.</h1>
-<p>Nənəgil Şəkidə uşaqlı ailələr üçün qonaq evidir. Burada sakitdir və hər şey evdəki kimidir.</p>
-<div class="duy"><a class="btn" style="padding-left:24px" href="#bron">Bron et</a><a class="btn" data-m="Salam, Nənəgil! Bir sualım var." href="https://wa.me/"><i></i>WhatsApp-da yazın</a></div></div>
-<svg viewBox="0 0 560 450" role="img" aria-label="İpdən asılmış dörd corab, ikisi böyük, ikisi balaca, altında armudu stəkanda çay" fill="none" stroke="#FBF1E0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-<defs><g id="c"><path d="M0 0h58v78l45 34c20 16 8 48-18 46-14-1-24-8-34-16l-40-32C3 103 0 96 0 84z" fill="#FBF1E0"/><path d="M5 27h48M5 49h48M69 150l34-34M6 108c16 0 36-8 46-26" stroke="#B5533C"/><path d="M29-16V8" stroke="#3A1F18" stroke-width="9"/></g></defs>
-<path d="M6 34q274 62 548 0"/>
-<use href="#c" x="286" y="66"/><use href="#c" x="420" y="54"/>
-<use href="#c" transform="translate(150 62) scale(.62)"/><use href="#c" transform="translate(52 50) scale(.5)"/>
-<g transform="translate(-12 160) scale(.94)"><path d="M118 62c-14-16 12-24 0-44M152 62c-14-16 12-24 0-44"/><path d="M89 128c5 22 14 32 11 50-4 20-14 28-13 47 1 24 18 38 48 38s47-14 48-38c1-19-9-27-13-47-3-18 6-28 11-50z" fill="#3A1F18" stroke="none"/><path d="M78 84c2 46 22 66 20 94-3 20-13 28-12 47 1 24 19 40 49 40s48-16 49-40c1-19-9-27-12-47-2-28 18-48 20-94zM88 128h94M36 270c14 24 46 32 99 32s85-8 99-32z"/></g>
+<nav class="b" aria-label="Əsas menyu"><a class="logo" href="#ev">Nənəgil</a><a href="#otaqlar">Otaqlar</a><a class="gizli" href="#qaydalar">Qaydalar</a><a class="gizli" href="#seki">Şəkidə</a><button type="button" id="hesabim">Daxil ol</button></nav>
+<div class="b bas" id="ev" data-h="Salam! Çay dəmlənib. Nə vaxt gəlirsiniz?">
+<div><h1>Ayaqqabını çıxar, çay hazırdır.</h1><p>Şəkidə uşaqlı ailələr üçün qonaq evi. Neçə nəfərsinizsə, ipdə o qədər corab.</p></div>
+<svg id="sehne" viewBox="0 0 560 450" role="img" aria-label="İpdən asılmış corablar, altında çay stəkanı və pişik" fill="none" stroke="#FBF1E0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 34q274 62 548 0"/><g id="ip"></g>
+<g id="stekan" transform="translate(-12 160) scale(.94)"><path d="M30 10h200v300H30z" fill="#0000" stroke="none"/><g class="buxar"><path d="M118 62c-14-16 12-24 0-44M152 62c-14-16 12-24 0-44"/></g><path id="cay" d="M89 128c5 22 14 32 11 50-4 20-14 28-13 47 1 24 18 38 48 38s47-14 48-38c1-19-9-27-13-47-3-18 6-28 11-50z" fill="#3A1F18" stroke="none"/><path d="M78 84c2 46 22 66 20 94-3 20-13 28-12 47 1 24 19 40 49 40s48-16 49-40c1-19-9-27-12-47-2-28 18-48 20-94zM36 270c14 24 46 32 99 32s85-8 99-32z"/></g>
+<g id="pisik" transform="translate(296 238)"><text id="miyau" x="176" y="22" fill="#FBF1E0" stroke="none" font-size="30" font-weight="900" font-family="Nunito,sans-serif">Miyau!</text><g class="ic"><path class="quy" d="M140 196c46 6 70-20 58-56" stroke-width="17"/><path d="M34 208c-14-62 8-116 56-116s70 54 56 116z" fill="#FBF1E0" stroke="none"/><path d="M34 34 40 2l30 18c13-4 27-4 40 0l30-18 6 32c12 42-12 74-56 74S22 76 34 34z" fill="#FBF1E0" stroke="#B5533C" stroke-width="6"/><g fill="#3A1F18" stroke="none"><circle class="goz" cx="66" cy="56" r="11"/><circle class="goz" cx="114" cy="56" r="11"/></g><g id="bebek" fill="#FBF1E0" stroke="none"><circle cx="66" cy="56" r="4.5"/><circle cx="114" cy="56" r="4.5"/></g><path d="M85 74h10l-5 6zM90 80c0 8-12 9-14 3M90 80c0 8 12 9 14 3M46 74l-26-4M46 82l-24 6M134 74l26-4M134 82l24 6" stroke="#B5533C" stroke-width="4"/><path d="M66 208v-26M114 208v-26" stroke="#B5533C" stroke-width="5"/></g></g>
 </svg>
 </div>
 </header>
+
+<div id="axtar" role="search" aria-label="Otaq axtarışı">
+<div class="panel">
+<button type="button" class="sahe" id="tarixd" aria-expanded="false" aria-controls="tq"><small>Gəliş və gediş</small><span id="tarixm">Tarix seçin</span></button>
+<button type="button" class="sahe" id="qonaqd" aria-expanded="false" aria-controls="qn"><small>Kim gəlir</small><span id="qonaqm"></span></button>
+<button type="button" class="btn" id="tap">Otaq tap</button>
+</div>
+<div class="ac" id="tq" hidden><div class="tbas"><button type="button" class="ox" id="geri" aria-label="Əvvəlki ay">‹</button><span id="tmesaj" role="status"></span><button type="button" class="ox" id="ireli" aria-label="Növbəti ay">›</button></div><div class="aylar" id="aylar"></div></div>
+<div class="ac" id="qn" hidden>
+<div class="say"><span>Böyüklər</span><button type="button" class="ox" data-s="boyuk" data-n="-1" aria-label="Bir böyük az">−</button><output id="boyuk"></output><button type="button" class="ox" data-s="boyuk" data-n="1" aria-label="Bir böyük çox">+</button></div>
+<div class="say"><span>Uşaqlar</span><button type="button" class="ox" data-s="usaq" data-n="-1" aria-label="Bir uşaq az">−</button><output id="usaq"></output><button type="button" class="ox" data-s="usaq" data-n="1" aria-label="Bir uşaq çox">+</button></div>
+</div>
+</div>
+
 <main>
+<section class="b" id="otaqlar" data-h="Hansı otaq sizə uyğundur? Yazın, birlikdə seçək.">
+<div class="netbas"><h2 id="nbas">Otaqlar</h2><p id="nalt" role="status"></p></div>
+<div id="or"></div>
+<p class="qeyd">Saatlar, otaqlar və qiymətlər hələlik nümunədir.</p>
+</section>
+<section class="k" id="bronlarim" hidden><div class="b">
+<div class="netbas"><h2>Bronlarım</h2><button type="button" class="sade" id="cixis">Çıxış</button></div><div id="siyahi"></div>
+</div></section>
+<div class="yorgan"></div>
 <section class="b" data-h="Balacanız nə vaxt yatır? Yazın, evi ona uyğun sakitləşdirək.">
 <h2>Günümüz tələsmir</h2>
 <ul class="gun">
@@ -123,11 +195,6 @@ footer b{font-size:32px;font-weight:900}
 <li><b>17:00</b><h3>Mürəbbəli çay</h3>Uşaqlar oynayır, böyüklər oturur.</li>
 <li><b>22:00</b><h3>Sakit saat</h3>Ev yatır. Siz də dincəlin.</li>
 </ul>
-</section>
-<section class="b" id="otaqlar" style="padding-top:0" data-h="Neçə nəfərsiniz? Yazın, uyğun otağı deyək.">
-<h2>Otaqlar</h2>
-<div class="otaq" id="or"></div>
-<p class="qeyd">Saatlar, otaqlar və qiymətlər hələlik nümunədir. Dəqiq məlumatı WhatsApp-da soruşun.</p>
 </section>
 <section class="t" id="qaydalar" data-h="Sualınız var? Çəkinməyin, nənədən soruşan kimi soruşun."><div class="b iki">
 <h2>Evin üç qaydası</h2>
@@ -146,32 +213,23 @@ footer b{font-size:32px;font-weight:900}
 <div><h3>Şəki halvası</h3>Üstündəki naxış zəfəranla çəkilir. Bir qutu yolda, bir qutu evə.</div>
 </div>
 </section>
-<section class="k" id="bron" data-h="Əlavə istəyiniz var? Beşik, yemək, gec gəliş... Yazın."><div class="b">
-<h2>Yerinizi saxlayaq</h2>
-<form id="f" class="yaz">
-<div class="xana">
-<label class="tam">Otaq<select id="otaq"></select></label>
-<label>Gəliş günü<input type="date" id="gelis" required></label>
-<label>Neçə gecə<select id="gece"><option>1<option selected>2<option>3<option>4<option>5<option>6<option>7</select></label>
-<label>Böyüklər<select id="boyuk"><option>1<option selected>2<option>3<option>4</select></label>
-<label>Uşaqlar<select id="usaq"><option>0<option>1<option selected>2<option>3</select></label>
-<label class="tam">Uşaqların adı (istəsəniz)<input id="balalar" maxlength="80" placeholder="Adı ilə salamlaşaq" autocomplete="off"></label>
-</div>
-<div class="sms"><div class="xul"><p id="metn"></p><b id="cem"></b></div>
-<div id="hesab"><div class="rej" role="radiogroup" aria-label="Hesab"><label><input type="radio" name="rejim" value="qeydiyyat" autocomplete="off" checked>Yeni qonaq</label><label><input type="radio" name="rejim" value="daxil" autocomplete="off">Hesabım var</label></div>
+</main>
+<footer class="b t"><b>Nənəgil</b><span>Şəkidə uşaqlı ailələr üçün qonaq evi</span></footer>
+
+<dialog id="pen" class="ag" aria-labelledby="penbas">
+<button type="button" class="ox" id="bagla" aria-label="Bağla">×</button>
+<form id="f"><h2 id="penbas"></h2>
+<div class="xul" id="xul"><div><small>Gəliş</small><b id="xg"></b></div><div><small>Gediş</small><b id="xd"></b></div><div><small>Otaq</small><b id="xo"></b></div><div><small>Kim gəlir</small><b id="xq"></b></div><div class="cem"><span id="xh"></span><b id="cem"></b></div></div>
+<label id="balaq">Uşaqların adı (istəsəniz)<input id="balalar" maxlength="80" placeholder="Adı ilə salamlaşaq" autocomplete="off"></label>
+<div id="hesab"><div class="rej" role="radiogroup" aria-label="Hesab"><label><input type="radio" name="rejim" value="qeydiyyat" autocomplete="off">Yeni qonaq</label><label><input type="radio" name="rejim" value="daxil" autocomplete="off">Hesabım var</label></div>
 <label id="adq">Adınız<input id="ad" maxlength="60" autocomplete="name" required></label>
 <label>Telefon<input id="telefon" type="tel" maxlength="30" autocomplete="tel" placeholder="050 123 45 67" required></label>
 <label>Parol<input id="parol" type="password" minlength="8" maxlength="100" placeholder="Ən azı 8 işarə" required></label></div>
-<div id="salam" hidden><b id="salamad"></b><button type="button" class="sade" id="cixis">Çıxış</button></div>
-<p id="hal" role="status"></p>
-<button class="btn" id="et">Bron et</button>
-<p id="netice" role="alert"></p></div>
-</form>
-<div id="yoxdur" hidden><p class="lead">Onlayn bron hazırda işləmir. WhatsApp-da yazın, yerinizi özümüz saxlayaq.</p><a class="btn" href="https://wa.me/" data-m="Salam, Nənəgil! Bron etmək istəyirəm."><i></i>WhatsApp-da yazın</a></div>
-<div id="bronlarim" hidden><h2>Bronlarım</h2><div id="siyahi"></div></div>
-</div></section>
-</main>
-<footer class="b t"><b>Nənəgil</b><span>Şəkidə uşaqlı ailələr üçün qonaq evi</span></footer>
+<p id="netice" role="alert"></p>
+<button class="btn" id="et"></button>
+<p class="xirda" id="xirda">Saytda ödəniş yoxdur. Bronu təsdiqləyəndə “Bronlarım” bölməsində görəcəksiniz.</p></form>
+<div id="oldu" hidden><div id="yagis" aria-hidden="true"></div><h2 id="oldub" tabindex="-1"></h2><p id="oldum"></p><div class="duy"><a class="btn wp" id="oldw" target="_blank" rel="noopener"><i></i>Əlavə istəyim var</a><button type="button" class="sade" id="baxim">Bronlarıma bax</button></div></div>
+</dialog>
 
 <div id="sohbet"><a href="https://wa.me/" data-m="Salam, Nənəgil! Bir sualım var."></a><button type="button" aria-label="Mesajı bağla">×</button></div>
 <a id="wa" href="https://wa.me/" data-m="Salam, Nənəgil! Bir sualım var." aria-label="WhatsApp-da yazın">
@@ -184,22 +242,21 @@ footer b{font-size:32px;font-weight:900}
 {
 const {nomre: NOMRE, otaqlar: OTAQLAR} = SAYT; // otaqlar.js faylından gəlir
 const $ = i => document.getElementById(i);
+const el = (t, m, c) => { const e = document.createElement(t); if (m) e.textContent = m; if (c) e.className = c; return e; };
 const link = t => `https://wa.me/${NOMRE}?text=${encodeURIComponent(t)}`;
-
-$("or").innerHTML = OTAQLAR.map(o => `<article><svg viewBox="0 0 300 220" fill="none" stroke="#FBF1E0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${o.s}</svg><h3>${o.ad}</h3><p>${o.boyuk} böyük, ${o.usaq} uşaq. ${o.m}</p><p class="q">${o.qiymet} ₼, bir gecə</p><a href="#bron" data-o="${o.id}">Bu otağı bron et</a></article>`).join("");
-
 const ikon = `<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.051 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/><path class="des" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>`;
 document.querySelectorAll(".btn i,#wa .d").forEach(e => e.innerHTML = ikon);
-document.querySelectorAll("[data-m]").forEach(a => a.href = link(a.dataset.m));
-document.querySelectorAll('a[href^="https://wa.me"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-m]").forEach(a => { a.href = link(a.dataset.m); a.target = "_blank"; a.rel = "noopener"; });
 
-// Bron və hesab
+// Tarixlər "2027-01-14" şəklində saxlanır
 const AY = "yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr".split(" ");
-const gun = g => { const [, a, d] = g.split("-").map(Number); return `${d} ${AY[a - 1]}`; };
-const bu = new Date(), iki = n => String(n).padStart(2, "0");
-$("gelis").min = `${bu.getFullYear()}-${iki(bu.getMonth() + 1)}-${iki(bu.getDate())}`;
-$("otaq").innerHTML = OTAQLAR.map(o => `<option value="${o.id}">${o.ad}, ${o.qiymet} ₼</option>`).join("");
-$("otaq").value = (OTAQLAR.find(o => o.boyuk >= 2 && o.usaq >= 2) || OTAQLAR[0]).id;
+const HG = ["bazar", "bazar ertəsi", "çərşənbə axşamı", "çərşənbə", "cümə axşamı", "cümə", "şənbə"];
+const ms = g => Date.parse(g + "T00:00:00Z"), artir = (g, n) => new Date(ms(g) + n * 864e5).toISOString().slice(0, 10);
+const ferq = (a, b) => Math.round((ms(b) - ms(a)) / 864e5), gun = g => `${+g.slice(8)} ${AY[g.slice(5, 7) - 1]}`;
+const heftegun = g => HG[new Date(ms(g)).getUTCDay()];
+let bugun = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Baku", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
+const COX = 14; // ən çox gecə (api/index.mjs ilə eyni)
+
 const api = async (u, b) => {
   let r, j;
   try { r = await fetch("/api/" + u, b ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)} : {}); j = await r.json(); }
@@ -207,84 +264,202 @@ const api = async (u, b) => {
   if (!r.ok) throw Object.assign(Error(j.xeta), {kod: r.status});
   return j;
 };
-let men = null, rejim = "qeydiyyat", dolu = [], sira = 0;
-const secim = () => ({otaq: $("otaq").value, gelis: $("gelis").value, gece: +$("gece").value, boyuk: +$("boyuk").value, usaq: +$("usaq").value, balalar: $("balalar").value.trim()});
-const xulase = () => {
-  const b = secim(), o = OTAQLAR.find(o => o.id === b.otaq);
-  const sigmir = b.boyuk > o.boyuk || b.usaq > o.usaq, tutulub = dolu.includes(o.id);
-  $("metn").textContent = `${o.ad}, ${b.gece} gecə${b.gelis ? `, ${gun(b.gelis)}` : ""}. ${b.boyuk} böyük${b.usaq ? `, ${b.usaq} uşaq` : ""}.`;
-  $("cem").textContent = `${o.qiymet * b.gece} ₼`;
-  $("hal").textContent = sigmir ? `Bu otaq ${o.boyuk} böyük və ${o.usaq} uşaq üçündür. Başqa otaq seçin.` : tutulub ? "Bu günlərdə otaq doludur. Başqa gün və ya otaq seçin." : "";
-  $("et").disabled = sigmir || tutulub;
-  $("et").textContent = men ? "Bron et" : rejim === "daxil" ? "Daxil ol və bron et" : "Qeydiyyatdan keç və bron et";
+
+const sec = {gelis: null, gedis: null, boyuk: 2, usaq: 2};
+let men = null, tutulan = [], online = false, rejim = "qeydiyyat", otaq = null;
+const gece = () => sec.gelis && sec.gedis ? ferq(sec.gelis, sec.gedis) : 0;
+const kim = () => `${sec.boyuk} böyük${sec.usaq ? `, ${sec.usaq} uşaq` : ""}`;
+const sigir = o => o.boyuk >= sec.boyuk && o.usaq >= sec.usaq;
+const bos = (o, a, b) => !tutulan.some(t => t.otaq === o.id && t.gelis < b && t.gedis > a);
+
+// İpdəki corablar: böyüklərə iri, uşaqlara balaca
+const corablar = () => {
+  const ip = $("ip"), n = sec.boyuk + sec.usaq, addim = 536 / n, evvel = ip.childElementCount;
+  ip.innerHTML = [...Array(n)].map((_, i) => {
+    const o = (i < sec.usaq ? .62 : 1) * Math.min(1, addim / 128), x = 14 + addim * (i + .5) - 52 * o, t = (x + 29 * o - 6) / 548, y = 34 + 124 * t * (1 - t) + 12 * o;
+    return `<g transform="translate(${x} ${y}) scale(${o})"><g class="${i >= evvel || evvel > n ? "yeni" : ""}"><g class="cor" style="animation-delay:${-i * .7}s"><use href="#c${i % 3}" stroke="none"/><path d="M29-18V8" stroke="#3A1F18" stroke-width="9"/></g></g></g>`;
+  }).join("");
 };
-const yoxla = async () => {
-  const b = secim(), n = ++sira; dolu = []; xulase();
-  if (!b.gelis) return;
-  try { const r = await api(`dolu?gelis=${b.gelis}&gece=${b.gece}`); if (n === sira) { dolu = r.dolu; xulase(); } }
-  catch (e) { if (n === sira) $("hal").textContent = e.message; }
+$("stekan").onclick = () => { const s = $("stekan"); if (s.classList.contains("icildi")) return; s.classList.add("icildi"); setTimeout(() => s.classList.remove("icildi"), 1500); };
+$("pisik").onclick = () => { const p = $("pisik"); p.classList.remove("hop"); void p.getBoundingClientRect(); p.classList.add("hop"); setTimeout(() => p.classList.remove("hop"), 900); };
+addEventListener("pointermove", e => {
+  const r = $("pisik").getBoundingClientRect(), a = e.clientX - r.left - r.width / 2, b = e.clientY - r.top - r.height / 4, d = Math.hypot(a, b) || 1;
+  $("bebek").setAttribute("transform", `translate(${a / d * 5} ${b / d * 5})`);
+}, {passive: true});
+
+// Təqvim
+let ay = bugun.slice(0, 7);
+const ayArtir = (a, n) => { const d = new Date(ms(a + "-01")); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+const ayCiz = a => {
+  const bir = a + "-01", say = ferq(bir, ayArtir(a, 1) + "-01"), bosluq = (new Date(ms(bir)).getUTCDay() + 6) % 7, uyan = OTAQLAR.filter(sigir), son = artir(bugun, 365);
+  let h = ["B.e", "Ç.a", "Ç", "C.a", "C", "Ş", "B"].map(x => `<span aria-hidden="true">${x}</span>`).join("");
+  for (let i = 0; i < say; i++) {
+    const g = artir(bir, i), dolu = uyan.length && uyan.every(o => !bos(o, g, artir(g, 1))), gedisSecir = sec.gelis && !sec.gedis && g > sec.gelis;
+    const uc = g === sec.gelis || g === sec.gedis, ara = sec.gedis && g > sec.gelis && g < sec.gedis, bagli = g < bugun || g > son || (dolu && !gedisSecir && !uc && !ara);
+    h += `<button type="button" data-g="${g}" class="${uc ? "uc" : ara ? "ara" : ""}${dolu && g >= bugun ? " dl" : ""}" ${bagli ? "disabled" : ""} aria-pressed="${!!uc}" aria-label="${gun(g)}, ${heftegun(g)}${dolu && g >= bugun ? ", dolu" : ""}"${i ? "" : ` style="grid-column-start:${bosluq + 1}"`}>${i + 1}</button>`;
+  }
+  return `<div class="ay"><b>${AY[a.slice(5) - 1]} ${a.slice(0, 4)}</b><div class="tor">${h}</div></div>`;
 };
-const hesab = () => {
-  $("hesab").hidden = !!men; $("salam").hidden = !men;
-  $("ad").disabled = !!men || rejim === "daxil"; $("telefon").disabled = $("parol").disabled = !!men;
-  $("adq").hidden = rejim === "daxil";
-  $("parol").autocomplete = rejim === "daxil" ? "current-password" : "new-password";
-  $("salamad").textContent = men ? `Salam, ${men}!` : "";
-  xulase();
+const teqvim = (mesaj, fokus) => {
+  $("aylar").innerHTML = ayCiz(ay) + ayCiz(ayArtir(ay, 1));
+  $("geri").disabled = ay <= bugun.slice(0, 7); $("ireli").disabled = ay >= artir(bugun, 365).slice(0, 7);
+  $("tmesaj").textContent = mesaj || (!sec.gelis || sec.gedis ? "Gəliş gününü seçin" : "İndi gediş gününü seçin");
+  if (fokus) $("aylar").querySelector(`[data-g="${fokus}"]`)?.focus();
 };
+$("aylar").addEventListener("click", e => {
+  const g = e.target.dataset?.g; if (!g) return;
+  let m = "";
+  if (!sec.gelis || sec.gedis || g <= sec.gelis) { sec.gelis = g; sec.gedis = null; }
+  else if (ferq(sec.gelis, g) > COX) m = `Ən çox ${COX} gecə. Daha uzun qalmaq üçün WhatsApp-da yazın`;
+  else sec.gedis = g;
+  ciz(); teqvim(m, g);
+  if (sec.gedis) setTimeout(() => { ac(null); $("tap").focus({preventScroll: true}); }, 350);
+});
+$("aylar").addEventListener("pointerover", e => {
+  if (!sec.gelis || sec.gedis || e.pointerType === "touch") return;
+  const g = e.target.dataset?.g || "";
+  $("aylar").querySelectorAll("[data-g]").forEach(b => b.classList.toggle("ara", b.dataset.g > sec.gelis && b.dataset.g < g));
+});
+$("aylar").addEventListener("keydown", e => {
+  const n = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7}[e.key], g = e.target.dataset?.g;
+  if (!n || !g) return;
+  e.preventDefault();
+  const y = artir(g, n); if (y < bugun || y > artir(bugun, 365)) return;
+  if (!$("aylar").querySelector(`[data-g="${y}"]`)?.offsetParent) ay = y.slice(0, 7);
+  teqvim("", y);
+});
+$("geri").onclick = () => { ay = ayArtir(ay, -1); teqvim(); };
+$("ireli").onclick = () => { ay = ayArtir(ay, 1); teqvim(); };
+const ac = i => {
+  for (const [d, p] of [["tarixd", "tq"], ["qonaqd", "qn"]]) { $(p).hidden = p !== i; $(d).setAttribute("aria-expanded", p === i); }
+  if (i === "tq") { ay = (sec.gelis || bugun).slice(0, 7); teqvim(); }
+};
+$("tarixd").onclick = () => ac($("tq").hidden ? "tq" : null);
+$("qonaqd").onclick = () => ac($("qn").hidden ? "qn" : null);
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#axtar")) ac(null); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && (!$("tq").hidden || !$("qn").hidden)) { const d = $("tq").hidden ? "qonaqd" : "tarixd"; ac(null); $(d).focus(); } });
+const HEDD = {boyuk: [1, Math.max(...OTAQLAR.map(o => o.boyuk))], usaq: [0, Math.max(...OTAQLAR.map(o => o.usaq))]};
+$("qn").addEventListener("click", e => { const {s, n} = e.target.dataset; if (!s) return; sec[s] = Math.min(HEDD[s][1], Math.max(HEDD[s][0], sec[s] + +n)); ciz(); corablar(); });
+const tarixeGet = () => { $("axtar").scrollIntoView({block: "center"}); ac("tq"); };
+$("tap").onclick = async () => {
+  if (!gece()) return tarixeGet();
+  ac(null); await yenile(); $("otaqlar").scrollIntoView();
+};
+
+// Otaqlar: boş və uyğun olanlar yuxarıda
+const enYaxin = o => { // seçilən gecə sayı üçün ən yaxın boş gün
+  for (let i = 1; i <= 60; i++) for (const g of [artir(sec.gelis, -i), artir(sec.gelis, i)]) if (g >= bugun && g <= artir(bugun, 365) && bos(o, g, artir(g, gece()))) return g;
+};
+const ciz = () => {
+  const n = gece();
+  $("tarixm").textContent = sec.gelis ? `${gun(sec.gelis)} – ${sec.gedis ? `${gun(sec.gedis)}, ${n} gecə` : "gediş?"}` : "Tarix seçin";
+  $("qonaqm").textContent = kim();
+  for (const s of ["boyuk", "usaq"]) { $(s).textContent = sec[s]; $("qn").querySelectorAll(`[data-s=${s}]`).forEach(b => b.disabled = sec[s] === HEDD[s][b.dataset.n > 0 ? 1 : 0]); }
+  const l = OTAQLAR.map(o => ({o, hal: !sigir(o) ? "kicik" : n && !bos(o, sec.gelis, sec.gedis) ? "dolu" : "bos"}));
+  const sira = {bos: 0, dolu: 1, kicik: 2}; l.sort((a, b) => sira[a.hal] - sira[b.hal] || a.o.qiymet - b.o.qiymet);
+  const say = l.filter(x => x.hal === "bos").length;
+  $("nbas").textContent = !n || !online ? "Otaqlar" : say ? `${say} otaq sizi gözləyir` : "Bu günlərdə yer yoxdur";
+  $("nalt").textContent = n ? `${gun(sec.gelis)} – ${gun(sec.gedis)}, ${kim()}` : "Yekun qiymət üçün tarix seçin";
+  $("or").replaceChildren(...l.map(({o, hal}, i) => {
+    const a = el("article", "", "oda" + (hal === "bos" ? "" : " bosdeyil")), m = el("div"), q = el("div", "", "qy");
+    a.dataset.o = o.id;
+    a.innerHTML = `<svg viewBox="0 0 300 220" fill="none" stroke="#FBF1E0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="oyun ${o.id}">${o.s}</g></svg>`;
+    if (hal === "bos" && !i && n && online) m.append(el("span", "Ailənizə ən uyğunu", "nisan"));
+    m.append(el("h3", o.ad), el("p", o.m));
+    const t = el("div", "", "tut");
+    t.innerHTML = [...Array(o.boyuk + o.usaq)].map((_, j) => `<svg viewBox="0 0 116 160" width="${j < o.boyuk ? 20 : 13}" fill="#B5533C" aria-hidden="true"><use href="#cg"/></svg>`).join("");
+    t.append(el("span", `${o.boyuk} böyük, ${o.usaq} uşaq`)); m.append(t);
+    const d = el("button", "", "btn"); d.type = "button";
+    if (hal === "kicik") q.append(el("p", "Sizin ailəyə balaca gəlir."));
+    else if (hal === "dolu") {
+      const y = enYaxin(o); q.append(el("p", `Bu günlərdə doludur.${y ? " Ən yaxın boş vaxt:" : ""}`));
+      if (y) { d.textContent = `${gun(y)} – ${gun(artir(y, n))}`; d.onclick = () => { const k = n; sec.gelis = y; sec.gedis = artir(y, k); ciz(); }; q.append(d); }
+    } else {
+      q.append(el("b", `${o.qiymet * (n || 1)} ₼`), el("p", n ? `${n} gecə, gecəsi ${o.qiymet} ₼` : "bir gecə"));
+      if (n && !online) { const w = el("a", "", "btn wp"); w.style.background = "var(--t)"; w.style.color = "var(--s)"; w.innerHTML = `<i>${ikon}</i>WhatsApp-da soruş`; w.target = "_blank"; w.rel = "noopener"; w.href = link(`Salam, Nənəgil! ${o.ad}, ${gun(sec.gelis)} – ${gun(sec.gedis)}, ${kim()}. Boşdurmu?`); q.append(w); }
+      else { d.textContent = n ? "Bron et" : "Tarix seç"; d.onclick = () => n ? pencere(o) : tarixeGet(); q.append(d); }
+    }
+    a.append(m, q); return a;
+  }));
+};
+const yenile = async () => {
+  try { const r = await api("tutulan"); tutulan = r.tutulan; bugun = r.bugun; online = true; } catch { online = false; }
+  if (sec.gelis && sec.gelis < bugun) sec.gelis = sec.gedis = null;
+  ciz();
+};
+
+// Bron pəncərəsi: otaqla açılsa bron, otaqsız açılsa yalnız hesaba giriş
+const forma = () => {
+  $("hesab").hidden = !!men; $("ad").disabled = !!men || rejim === "daxil"; $("telefon").disabled = $("parol").disabled = !!men;
+  $("adq").hidden = rejim === "daxil"; $("parol").autocomplete = rejim === "daxil" ? "current-password" : "new-password";
+  document.querySelectorAll("[name=rejim]").forEach(r => r.checked = r.value === rejim);
+  const g = rejim === "daxil" ? "Daxil ol" : "Qeydiyyatdan keç";
+  $("et").textContent = !otaq ? g : men ? "Bron et" : g + " və bron et";
+  $("hesabim").textContent = men ? "Bronlarım" : "Daxil ol";
+};
+const pencere = o => {
+  otaq = o; $("netice").textContent = ""; $("f").hidden = false; $("oldu").hidden = true; $("et").disabled = false;
+  $("penbas").textContent = o ? (men ? `${men}, az qaldı` : "Az qaldı") : "Xoş gəldiniz";
+  $("xul").hidden = $("xirda").hidden = !o; $("balaq").hidden = !o || !sec.usaq;
+  if (o) {
+    const n = gece(); $("xg").textContent = `${gun(sec.gelis)}, ${heftegun(sec.gelis)}`; $("xd").textContent = `${gun(sec.gedis)}, ${heftegun(sec.gedis)}`;
+    $("xo").textContent = o.ad; $("xq").textContent = kim(); $("xh").textContent = `${n} gecə × ${o.qiymet} ₼`; $("cem").textContent = `${o.qiymet * n} ₼`;
+  } else rejim = "daxil";
+  forma(); $("pen").showModal();
+};
+$("bagla").onclick = () => $("pen").close();
+$("pen").addEventListener("click", e => { if (e.target === $("pen")) { const r = $("pen").getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("pen").close(); } });
+$("f").addEventListener("change", e => { if (e.target.name === "rejim") { rejim = e.target.value; $("netice").textContent = ""; forma(); } });
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("netice").textContent = ""; $("et").disabled = true;
+  try {
+    if (!men) { men = (await api(rejim, {ad: $("ad").value, telefon: $("telefon").value, parol: $("parol").value})).ad; $("parol").value = ""; forma(); }
+    if (!otaq) { $("pen").close(); await bronlar(); $("bronlarim").scrollIntoView(); return; }
+    const {id} = await api("bron", {otaq: otaq.id, gelis: sec.gelis, gece: gece(), boyuk: sec.boyuk, usaq: sec.usaq, balalar: sec.usaq ? $("balalar").value.trim() : ""});
+    $("oldub").textContent = "Corablarınızı asdıq!";
+    $("oldum").textContent = `№${id} bronunuz bizdədir: ${otaq.ad}, ${gun(sec.gelis)} – ${gun(sec.gedis)}. Baxıb təsdiqləyəcəyik.`;
+    $("oldw").href = istek({id, otaqAd: otaq.ad, gelis: sec.gelis, gedis: sec.gedis});
+    $("yagis").innerHTML = [...Array(22)].map((_, i) => `<svg viewBox="0 0 116 160" width="${22 + i % 4 * 9}" style="left:${(i * 37) % 97}%;animation-delay:${i % 7 * .16}s;--r:${i % 2 ? 300 : -260}deg" fill="${i % 3 ? "#B5533C" : "#3A1F18"}"><use href="#cg"/></svg>`).join("");
+    $("f").hidden = true; $("oldu").hidden = false; $("pen").scrollTop = 0; $("oldub").focus();
+  } catch (x) {
+    if (x.kod === 401 && men) { men = null; forma(); }
+    $("netice").textContent = x.message;
+  } finally { $("et").disabled = false; }
+  if (otaq) { bronlar().catch(() => {}); yenile(); }
+});
+$("hesabim").onclick = () => men ? $("bronlarim").scrollIntoView() : online ? pencere(null) : open(link("Salam, Nənəgil! Bronum haqqında yazıram."), "_blank", "noopener");
+$("baxim").onclick = () => { $("pen").close(); $("bronlarim").scrollIntoView(); };
+
 const ST = {gozleyir: "Cavab gözləyir", tesdiq: "Təsdiqlənib, sizi gözləyirik", legv: "Ləğv olunub"};
-const el = (t, m, c) => { const e = document.createElement(t); if (m) e.textContent = m; if (c) e.className = c; return e; };
+const istek = b => link(`Salam, Nənəgil! №${b.id} bronum var: ${b.otaqAd}, ${gun(b.gelis)} – ${gun(b.gedis)}. Əlavə istəyim: `);
 const bronlar = async () => {
-  if (!men) { $("bronlarim").hidden = true; $("siyahi").replaceChildren(); return; }
-  const {bronlar: l, bugun} = await api("bronlar");
-  $("bronlarim").hidden = !l.length;
-  $("siyahi").replaceChildren(...l.map(b => {
+  forma(); $("bronlarim").hidden = !men;
+  if (!men) { $("siyahi").replaceChildren(); return; }
+  const {bronlar: l, bugun: bg} = await api("bronlar");
+  $("siyahi").replaceChildren(...l.length ? l.map(b => {
     const a = el("article"), m = el("div"), d = el("div", "", "duy");
     m.append(el("h3", `№${b.id} ${b.otaqAd}`), el("p", `${gun(b.gelis)} – ${gun(b.gedis)}. ${b.boyuk} böyük, ${b.usaq} uşaq. ${b.mebleg} ₼`), el("p", ST[b.status]));
     if (b.status !== "legv") {
-      const w = el("a", "", "btn"), i = el("i"); i.innerHTML = ikon; w.append(i, "Əlavə istəyim var");
-      w.href = link(`Salam, Nənəgil! №${b.id} bronum var: ${b.otaqAd}, ${gun(b.gelis)} – ${gun(b.gedis)}. Əlavə istəyim: `); w.target = "_blank"; w.rel = "noopener"; d.append(w);
-      if (b.gelis > bugun) {
+      const w = el("a", "", "btn wp"); w.innerHTML = `<i>${ikon}</i>`; w.append("Əlavə istəyim var"); w.href = istek(b); w.target = "_blank"; w.rel = "noopener"; d.append(w);
+      if (b.gelis > bg) {
         const x = el("button", "Ləğv et", "sade"); x.type = "button";
         x.onclick = async () => {
           if (x.dataset.e !== "1") { x.dataset.e = "1"; x.textContent = "Əminsiniz? Ləğv et"; return; }
           x.disabled = true;
-          try { await api("legv", {id: b.id}); $("netice").textContent = ""; await bronlar(); yoxla(); } catch (e) { x.textContent = e.message; }
+          try { await api("legv", {id: b.id}); await bronlar(); yenile(); } catch (e) { x.textContent = e.message; }
         };
         d.append(x);
       }
     }
     a.append(m, d); return a;
-  }));
+  }) : [el("p", "Hələ bronunuz yoxdur. Tarix seçin, yerinizi saxlayaq.")]);
 };
-["input", "change"].forEach(t => $("f").addEventListener(t, e => {
-  if (e.target.name === "rejim") { rejim = e.target.value; $("netice").textContent = ""; hesab(); }
-  else if (["gelis", "gece"].includes(e.target.id)) { if (t === "change") yoxla(); }
-  else if (!["ad", "telefon", "parol"].includes(e.target.id)) xulase();
-}));
-$("f").addEventListener("submit", async e => {
-  e.preventDefault();
-  const n = $("netice"), d = $("et"); n.textContent = ""; d.disabled = true;
-  try {
-    if (!men) {
-      men = (await api(rejim, {ad: $("ad").value, telefon: $("telefon").value, parol: $("parol").value})).ad;
-      $("parol").value = ""; hesab(); d.disabled = true;
-    }
-    const {id} = await api("bron", secim());
-    n.textContent = `№${id} bronunuz bizdədir. Baxıb təsdiqləyəcəyik. Əlavə istəyiniz varsa, aşağıdan WhatsApp-da yazın.`;
-    $("gelis").value = "";
-  } catch (x) {
-    if (x.kod === 401 && men) { men = null; hesab(); }
-    n.textContent = x.message;
-  }
-  bronlar().catch(() => {});
-  yoxla();
-});
-$("cixis").onclick = async () => { try { await api("cixis", {}); men = null; hesab(); bronlar(); $("netice").textContent = ""; } catch (e) { $("netice").textContent = e.message; } };
-document.querySelectorAll("[data-o]").forEach(a => a.addEventListener("click", () => { $("otaq").value = a.dataset.o; xulase(); }));
-hesab();
-// Server yoxdursa (fayl birbaşa açılıbsa), forma əvəzinə WhatsApp göstərilir
-api("men").then(r => { men = r.ad; hesab(); return bronlar(); }).catch(() => { $("f").hidden = true; $("yoxdur").hidden = false; });
+$("cixis").onclick = async () => { try { await api("cixis", {}); men = null; await bronlar(); } catch (e) { $("cixis").textContent = e.message; } };
+
+corablar(); ciz(); forma();
+yenile();
+api("men").then(r => { men = r.ad; return bronlar(); }).catch(() => {}); // server yoxdursa, otaqlar WhatsApp düyməsi ilə qalır
 
 // İkonun yanındakı söhbət: hər bölmədə bir dəfə yazır, sonra susur
 const s = $("sohbet"), sa = s.querySelector("a"), deyildi = new Set();
