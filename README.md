@@ -8,6 +8,11 @@ Node.js 24 lazımdır, əlavə paket yoxdur.
 
     node server.mjs
 
+Bronun işləməsi üçün qovluqda `.env` faylı yaradın (repoya yüklənmir):
+
+    SUPABASE_SECRET_KEY=...
+    SAHIB_PAROL=...
+
 Sayt `http://localhost:3000`, sahib səhifəsi `http://localhost:3000/sahib` ünvanında açılır. Windows-da `baslat.cmd` faylına iki dəfə klikləmək də olar.
 
 ## Fayllar
@@ -15,20 +20,17 @@ Sayt `http://localhost:3000`, sahib səhifəsi `http://localhost:3000/sahib` ün
 - `otaqlar.js`: WhatsApp nömrəsi, otaqlar və qiymətlər
 - `index.html`: sayt
 - `sahib.html`: bronların siyahısı
-- `server.mjs`: qeydiyyat və bron
-- `data/`: baza və sahib parolu. İlk açılışda yaranır və repoya yüklənmir.
+- `api/index.mjs`: qeydiyyat və bron
+- `supabase.sql`: bazanın quruluşu
+- `server.mjs`: saytı kompüterdə açmaq üçün
 
-## GitHub Pages və Vercel
+## Canlı sayt (Vercel və Supabase)
 
-İkisində də yalnız statik sayt yerləşdirilib (Vercel üçün `vercel.json` və `.vercelignore`). Orada sayt və WhatsApp işləyir, qeydiyyat və bron işləmir: forma yerinə WhatsApp düyməsi çıxır.
+1. Supabase-də **SQL Editor** açın, `supabase.sql` faylını bütövlükdə yapışdırıb **Run** basın.
+2. Supabase-də **Settings → API Keys** bölməsindən gizli açarı (`sb_secret_...`) götürün.
+3. Vercel-də **Settings → Environment Variables** bölməsinə yazın:
+   - `SUPABASE_SECRET_KEY`: gizli açar
+   - `SAHIB_PAROL`: `/sahib` səhifəsi üçün uzun parol
+4. **Deployments** bölməsində son deploy-u **Redeploy** edin.
 
-## Bronla birlikdə yerləşdirmək
-
-Node.js 24 və daimi disk verən hosting lazımdır. Başlatma əmri: `npm start`. Mühit dəyişənləri:
-
-- `HOST=0.0.0.0`
-- `PORT`: hostinqin verdiyi port
-- `HTTPS=1`
-- `DATA`: daimi diskdəki qovluq
-- `SAHIB_PAROL`: sahib səhifəsinin parolu
-- `PROXY=1`: yalnız server etibarlı proksi arxasındadırsa
+Gizli açar heç vaxt repoya yazılmamalıdır. Baza işləmirsə, sayt forma yerinə WhatsApp düyməsi göstərir. GitHub Pages-də də belədir, çünki orada API işləmir.

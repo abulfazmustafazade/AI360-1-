@@ -1,7 +1,8 @@
-# Vercel yalniz statik sayti verir: server daimi disk teleb edir
+# Canli sayta lazim olmayan fayllar
 server.mjs
 package.json
-sahib.html
 baslat.cmd
 README.md
+supabase.sql
 data
+.env
