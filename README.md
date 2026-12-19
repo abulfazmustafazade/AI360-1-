@@ -4,16 +4,14 @@
 
 ## Kompüterdə açmaq
 
-Node.js 24 lazımdır, əlavə paket yoxdur.
+Node.js 22 və ya daha yeni versiya lazımdır.
 
+    npm ci
     node server.mjs
 
-Bronun işləməsi üçün qovluqda `.env` faylı yaradın (repoya yüklənmir):
+Sayt `http://localhost:3000`, sahib səhifəsi `http://localhost:3000/sahib` ünvanında açılır. Baza qoşulmayıbsa, bron forması yerinə WhatsApp düyməsi çıxır.
 
-    SUPABASE_SECRET_KEY=...
-    SAHIB_PAROL=...
-
-Sayt `http://localhost:3000`, sahib səhifəsi `http://localhost:3000/sahib` ünvanında açılır. Windows-da `baslat.cmd` faylına iki dəfə klikləmək də olar.
+Bronu kompüterdə də işlətmək üçün PostgreSQL qurun, `baza.sql` faylını işlədin və `.env` faylı yaradın (repoya yüklənmir): `PGDATABASE`, `PGHOST`, `PGUSER`, `PGPASSWORD`, `SAHIB_PAROL`.
 
 ## Fayllar
 
@@ -21,16 +19,11 @@ Sayt `http://localhost:3000`, sahib səhifəsi `http://localhost:3000/sahib` ün
 - `index.html`: sayt
 - `sahib.html`: bronların siyahısı
 - `api/index.mjs`: qeydiyyat və bron
-- `supabase.sql`: bazanın quruluşu
-- `server.mjs`: saytı kompüterdə açmaq üçün
+- `baza.sql`: PostgreSQL bazasının quruluşu
+- `server.mjs`: saytı və API-ni verən server
 
-## Canlı sayt (Vercel və Supabase)
+## Canlı sayt
 
-1. Supabase-də **SQL Editor** açın, `supabase.sql` faylını bütövlükdə yapışdırıb **Run** basın.
-2. Supabase-də **Settings → API Keys** bölməsindən gizli açarı (`sb_secret_...`) götürün.
-3. Vercel-də **Settings → Environment Variables** bölməsinə yazın:
-   - `SUPABASE_SECRET_KEY`: gizli açar
-   - `SAHIB_PAROL`: `/sahib` səhifəsi üçün uzun parol
-4. **Deployments** bölməsində son deploy-u **Redeploy** edin.
+Sayt və baza eyni VPS-dədir: Node server `nenegil` xidməti kimi Caddy arxasında işləyir, PostgreSQL yalnız serverin daxilindən açılır. Parollar serverdə `/etc/nenegil/env` faylındadır, repoda yoxdur.
 
-Gizli açar heç vaxt repoya yazılmamalıdır. Baza işləmirsə, sayt forma yerinə WhatsApp düyməsi göstərir. GitHub Pages-də də belədir, çünki orada API işləmir.
+Vercel və GitHub Pages yalnız statik saytı göstərir: orada bron forması yerinə WhatsApp düyməsi çıxır.

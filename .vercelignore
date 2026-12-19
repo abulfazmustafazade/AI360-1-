@@ -1,8 +1,11 @@
-# Canli sayta lazim olmayan fayllar
+# Vercel yalniz statik sayti gosterir: baza VPS-dedir
+api
 server.mjs
 package.json
+package-lock.json
+baza.sql
+sahib.html
 baslat.cmd
 README.md
-supabase.sql
 data
 .env

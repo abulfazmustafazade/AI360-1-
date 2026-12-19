@@ -1,9 +1,6 @@
--- Nənəgil bazası. Supabase-də SQL Editor-a bütövlükdə yapışdırıb "Run" basın.
+-- Nənəgil bazası (PostgreSQL 16). Bazanın sahibi olan "nenegil" istifadəçisi ilə işlədilir.
+-- btree_gist əlavəsi əvvəlcədən qurulmalıdır: create extension btree_gist;
 -- Təkrar işlətmək təhlükəsizdir: mövcud məlumat silinmir.
--- Cədvəllər və funksiyalar yalnız gizli (secret) açarla açılır, brauzerdən birbaşa oxunmur.
-
-create schema if not exists extensions;
-create extension if not exists btree_gist with schema extensions;
 
 create table if not exists public.qonaq (
   id bigint generated always as identity primary key,
@@ -43,11 +40,6 @@ create table if not exists public.cehd (
   say int not null,
   bitir timestamptz not null
 );
-
-alter table public.qonaq enable row level security;
-alter table public.sessiya enable row level security;
-alter table public.bron enable row level security;
-alter table public.cehd enable row level security;
 
 -- Cəhd limiti: 15 dəqiqədə p_max dəfəyə qədər true qaytarır
 create or replace function public.ng_limit(p_acar text, p_max int) returns boolean
@@ -112,6 +104,7 @@ language plpgsql set search_path = public, pg_temp as $$
 declare v bigint;
 begin
   perform 1 from qonaq where id = p_qonaq for update;
+  perform pg_advisory_xact_lock(hashtext(p_otaq)); -- eyni otaq üçün bronlar növbə ilə yazılır
   if (select count(*) from bron where qonaq = p_qonaq and status = 'gozleyir' and gedis > p_bugun) >= 3 then
     return jsonb_build_object('xeta', 'cox');
   end if;
@@ -147,16 +140,3 @@ language sql set search_path = public, pg_temp as $$
   select exists (select 1 from u)
 $$;
 
--- İcazələr: açıq açar (anon) və adi istifadəçi heç nəyə çata bilmir
-revoke all on public.qonaq, public.sessiya, public.bron, public.cehd from public, anon, authenticated;
-grant select, insert, update, delete on public.qonaq, public.sessiya, public.bron, public.cehd to service_role;
-do $$
-declare f regprocedure;
-begin
-  for f in select p.oid::regprocedure from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'ng\_%' loop
-    execute format('revoke all on function %s from public, anon, authenticated', f);
-    execute format('grant execute on function %s to service_role', f);
-  end loop;
-end $$;
-
-notify pgrst, 'reload schema';

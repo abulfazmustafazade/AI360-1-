@@ -3,9 +3,5 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": ".",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index?yol=$1" },
-    { "source": "/sahib", "destination": "/sahib.html" }
-  ]
+  "outputDirectory": "."
 }

@@ -1,7 +1,6 @@
-// Saytı kompüterdə və ya öz serverimizdə (VPS) açmaq üçün: node server.mjs
-// Vercel-də bu fayl işləmir, orada api/index.mjs birbaşa çağırılır.
+// Nənəgil serveri. Başlatmaq: npm ci, sonra node server.mjs
 // PROXY=1: server Caddy arxasındadır, müştərinin IP ünvanı X-Forwarded-For-dan oxunur.
-// Açarları .env faylına yazın (README.md). Açar yoxdursa, bron yerinə WhatsApp düyməsi çıxır.
+// Baza dəyişənləri api/index.mjs-in başındadır. Baza yoxdursa, bron yerinə WhatsApp düyməsi çıxır.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -45,5 +44,5 @@ http.createServer(async (q, res) => {
 }).listen(PORT, "127.0.0.1", () => {
   console.log(`Nənəgil açıqdır:   http://localhost:${PORT}`);
   console.log(`Sahib səhifəsi:    http://localhost:${PORT}/sahib`);
-  if (!process.env.SUPABASE_SECRET_KEY) console.log("Diqqət: .env faylında SUPABASE_SECRET_KEY yoxdur, onlayn bron söndürülüb.");
+  if (!process.env.PGDATABASE) console.log("Diqqət: PGDATABASE yazılmayıb, onlayn bron söndürülüb.");
 });

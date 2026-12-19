@@ -1,11 +1,11 @@
-// Nənəgil API: qeydiyyat, bron və sahib səhifəsi. Baza Supabase-dədir (supabase.sql).
-// Mühit dəyişənləri (Vercel: Settings → Environment Variables, kompüterdə: .env):
-//   SUPABASE_SECRET_KEY  Supabase-in gizli açarı. Repoya və brauzerə düşməməlidir.
-//   SAHIB_PAROL          /sahib səhifəsinin parolu
-//   HTTPS=1              öz serverimizdə: cookie yalnız HTTPS ilə getsin (Vercel-də lazım deyil)
-//   SUPABASE_URL         yalnız başqa layihəyə keçəndə lazımdır
+// Nənəgil API: qeydiyyat, bron və sahib səhifəsi. Baza serverin öz PostgreSQL-indədir (baza.sql).
+// Mühit dəyişənləri (serverdə: /etc/nenegil/env, kompüterdə: .env):
+//   PGDATABASE, PGHOST, PGUSER  bazaya qoşulma. Boşdursa, sayt forma yerinə WhatsApp göstərir.
+//   SAHIB_PAROL                 /sahib səhifəsinin parolu
+//   HTTPS=1                     cookie yalnız HTTPS ilə getsin
 import {randomBytes, scrypt, timingSafeEqual, createHash} from "node:crypto";
 import {promisify} from "node:util";
+import pg from "pg";
 import "../otaqlar.js";
 
 const E = process.env;
@@ -13,17 +13,14 @@ const OTAQ = new Map(globalThis.SAYT.otaqlar.map(o => [o.id, o]));
 
 class Xeta extends Error { constructor(kod, m) { super(m); this.kod = kod; } }
 
+const hovuz = E.PGDATABASE && new pg.Pool({max: 8, connectionTimeoutMillis: 5000, statement_timeout: 8000});
+if (hovuz) hovuz.on("error", e => console.error("Baza bağlantısı:", e.message)); // boş bağlantı qırılsa, server dayanmasın
+// baza.sql-dəki ng_... funksiyasını çağırır. Adlar yalnız bu faylda yazılır, dəyərlər parametr kimi gedir.
 const rpc = async (ad, arg = {}) => {
-  const url = E.SUPABASE_URL || "https://hlmawofzyljxfoklrjrh.supabase.co", k = (E.SUPABASE_SECRET_KEY || "").trim();
-  if (!k) throw new Xeta(503, "Onlayn bron hələ qurulmayıb. WhatsApp-da yazın.");
-  const r = await fetch(`${url.replace(/\/+$/, "")}/rest/v1/rpc/ng_${ad}`, {
-    method: "POST", body: JSON.stringify(arg), signal: AbortSignal.timeout(8000),
-    // Köhnə tipli açar (eyJ...) Authorization da istəyir, yenisi (sb_secret_...) istəmir
-    headers: {"Content-Type": "application/json", apikey: k, ...(k.startsWith("eyJ") ? {Authorization: `Bearer ${k}`} : {})},
-  });
-  const t = await r.text();
-  if (!r.ok) throw Error(`Supabase ng_${ad}: ${r.status} ${t.slice(0, 300)}`);
-  return t ? JSON.parse(t) : null;
+  if (!hovuz) throw new Xeta(503, "Onlayn bron hələ qurulmayıb. WhatsApp-da yazın.");
+  const k = Object.keys(arg);
+  const {rows} = await hovuz.query(`select to_jsonb(ng_${ad}(${k.map((x, i) => `${x} => $${i + 1}`).join(", ")})) as v`, k.map(x => arg[x]));
+  return rows[0].v;
 };
 
 const sc = promisify(scrypt);
@@ -143,10 +140,9 @@ const govde = async q => {
 
 const cavabla = async q => {
   const u = new URL(q.url), bas = new Headers({"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"});
-  const c = {q, bas, sorgu: u.searchParams, https: !!(E.VERCEL || E.HTTPS), ip: q.headers.get("x-real-ip") || "?"};
+  const c = {q, bas, sorgu: u.searchParams, https: !!E.HTTPS, ip: q.headers.get("x-real-ip") || "?"};
   try {
-    // Vercel-də yol vercel.json-dakı yönləndirmədən "yol" parametri ilə gəlir
-    const yol = u.searchParams.get("yol") ?? u.pathname.replace(/^\/api\//, "");
+    const yol = u.pathname.replace(/^\/api\//, "");
     const is = Object.hasOwn(API, `${q.method} ${yol}`) && API[`${q.method} ${yol}`];
     if (!is) throw new Xeta(404, "Belə səhifə yoxdur.");
     return new Response(JSON.stringify(await is(c, q.method === "POST" ? await govde(q) : null)), {headers: bas});
