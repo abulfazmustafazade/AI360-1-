@@ -18,9 +18,9 @@ Sayt `http://localhost:3000`, sahib səhifəsi `http://localhost:3000/sahib` ün
 - `server.mjs`: qeydiyyat və bron
 - `data/`: baza və sahib parolu. İlk açılışda yaranır və repoya yüklənmir.
 
-## GitHub Pages
+## GitHub Pages və Vercel
 
-Pages yalnız statik səhifə göstərir. Orada sayt və WhatsApp işləyir, qeydiyyat və bron işləmir: forma yerinə WhatsApp düyməsi çıxır.
+İkisində də yalnız statik sayt yerləşdirilib (Vercel üçün `vercel.json` və `.vercelignore`). Orada sayt və WhatsApp işləyir, qeydiyyat və bron işləmir: forma yerinə WhatsApp düyməsi çıxır.
 
 ## Bronla birlikdə yerləşdirmək
 
