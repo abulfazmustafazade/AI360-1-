@@ -2,6 +2,7 @@
 // Mühit dəyişənləri (Vercel: Settings → Environment Variables, kompüterdə: .env):
 //   SUPABASE_SECRET_KEY  Supabase-in gizli açarı. Repoya və brauzerə düşməməlidir.
 //   SAHIB_PAROL          /sahib səhifəsinin parolu
+//   HTTPS=1              öz serverimizdə: cookie yalnız HTTPS ilə getsin (Vercel-də lazım deyil)
 //   SUPABASE_URL         yalnız başqa layihəyə keçəndə lazımdır
 import {randomBytes, scrypt, timingSafeEqual, createHash} from "node:crypto";
 import {promisify} from "node:util";
@@ -142,7 +143,7 @@ const govde = async q => {
 
 const cavabla = async q => {
   const u = new URL(q.url), bas = new Headers({"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"});
-  const c = {q, bas, sorgu: u.searchParams, https: !!E.VERCEL, ip: q.headers.get("x-real-ip") || "?"};
+  const c = {q, bas, sorgu: u.searchParams, https: !!(E.VERCEL || E.HTTPS), ip: q.headers.get("x-real-ip") || "?"};
   try {
     // Vercel-də yol vercel.json-dakı yönləndirmədən "yol" parametri ilə gəlir
     const yol = u.searchParams.get("yol") ?? u.pathname.replace(/^\/api\//, "");
