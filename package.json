@@ -1,0 +1,8 @@
+{
+  "name": "nenegil",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Nənəgil qonaq evinin saytı və bron sistemi",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=24" }
+}

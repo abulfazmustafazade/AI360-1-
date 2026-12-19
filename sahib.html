@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Nənəgil bronları</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--k:#B5533C;--s:#FBF1E0;--t:#3A1F18}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--s);color:var(--t);font:400 17px/1.5 Nunito,"Trebuchet MS",sans-serif}
+header{background:var(--k);color:var(--s);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+header,main{padding:20px max(16px,calc(50vw - 500px))}
+h1{font-weight:900;font-size:32px;line-height:1.1;margin:0}h2{font-weight:900;font-size:26px;margin:28px 0 8px}p{margin:0}
+[hidden]{display:none!important}
+article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;padding:18px 0;border-top:2px solid #3A1F1833;align-items:center}
+article b{font-size:20px;font-weight:900}.d{display:flex;flex-wrap:wrap;gap:8px}
+button,.wp{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border:2px solid var(--t);border-radius:99px;background:none;color:inherit;font:700 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.esas{background:var(--t);color:var(--s)}header button{border-color:var(--s)}
+input{display:block;width:100%;min-height:52px;margin:6px 0 14px;padding:8px 14px;border:2px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font:700 17px Nunito,sans-serif}
+#giris{max-width:360px;padding-top:24px}label{font-weight:700}.x{font-weight:700;color:#9b2c18;min-height:1.5em}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>Nənəgil bronları</h1><button id="cix" hidden>Çıxış</button></header>
+<main><form id="giris" hidden><label>Sahibin parolu<input type="password" id="parol" autocomplete="current-password" required></label><button class="esas">Daxil ol</button></form>
+<p class="x" id="x" role="alert"></p><div id="s"></div></main>
+<script>{
+const $ = i => document.getElementById(i), AY = "yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr".split(" ");
+const gun = g => { const [i, a, d] = g.split("-").map(Number); return `${d} ${AY[a - 1]} ${i}`; };
+const api = async (u, b) => {
+  const r = await fetch("/api/sahib/" + u, b ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)} : {});
+  const j = await r.json(); if (!r.ok) throw Object.assign(Error(j.xeta), {kod: r.status}); return j;
+};
+const el = (t, m, c) => { const e = document.createElement(t); if (m) e.textContent = m; if (c) e.className = c; return e; };
+const ST = {gozleyir: "cavab gözləyir", tesdiq: "təsdiqlənib", legv: "ləğv olunub"};
+const kart = b => {
+  const a = el("article"), m = el("div"), d = el("div", "", "d");
+  m.append(el("b", `№${b.id} ${b.otaqAd}, ${gun(b.gelis)} – ${gun(b.gedis)}`), el("p", `${b.ad}, +${b.telefon}`), el("p", `${b.boyuk} böyük, ${b.usaq} uşaq${b.balalar ? ` (${b.balalar})` : ""}. ${b.mebleg} ₼, ${ST[b.status]}.`));
+  const duyme = (t, st, c) => {
+    const x = el("button", t, c);
+    x.onclick = async () => {
+      if (st === "legv" && x.dataset.e !== "1") { x.dataset.e = "1"; x.textContent = "Əminsiniz? Ləğv et"; return; }
+      x.disabled = true; let xeta = "";
+      try { await api("status", {id: b.id, status: st}); } catch (e) { xeta = e.message; }
+      await yukle(); if (xeta) $("x").textContent = xeta;
+    };
+    d.append(x);
+  };
+  if (b.status === "gozleyir") duyme("Təsdiqlə", "tesdiq", "esas");
+  const w = el("a", "WhatsApp-da yaz", "wp");
+  w.href = `https://wa.me/${b.telefon}?text=${encodeURIComponent(`Salam, ${b.ad}! Nənəgildən yazırıq, №${b.id} bronunuz haqqında.`)}`;
+  w.target = "_blank"; w.rel = "noopener"; d.append(w);
+  if (b.status !== "legv") duyme("Ləğv et", "legv");
+  a.append(m, d); return a;
+};
+const yukle = async () => {
+  try {
+    const {bronlar: l, bugun} = await api("bronlar");
+    $("giris").hidden = true; $("cix").hidden = false; $("x").textContent = "";
+    const aktiv = l.filter(b => b.status !== "legv" && b.gedis >= bugun);
+    const q = [["Cavab gözləyir", aktiv.filter(b => b.status === "gozleyir")], ["Təsdiqlənib", aktiv.filter(b => b.status === "tesdiq")], ["Keçmiş və ləğv olunmuş", l.filter(b => !aktiv.includes(b)).reverse()]];
+    $("s").replaceChildren(...q.flatMap(([t, x]) => [el("h2", `${t}: ${x.length}`), ...x.map(kart)]));
+  } catch (e) {
+    if (e.kod === 401) { $("giris").hidden = false; $("cix").hidden = true; $("s").replaceChildren(); } else $("x").textContent = e.message;
+  }
+};
+$("giris").onsubmit = async e => { e.preventDefault(); try { await api("daxil", {parol: $("parol").value}); $("parol").value = ""; yukle(); } catch (x) { $("x").textContent = x.message; } };
+$("cix").onclick = async () => { await api("cixis", {}); yukle(); };
+yukle();
+}</script></body></html>
